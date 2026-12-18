@@ -1,0 +1,53 @@
+# 팀 컨벤션 예시
+#
+# 적용 방법 (둘 중 하나)
+#   1) 프로젝트 루트의 .ai-gitgen.yml 안에 convention: 항목으로 넣기 → 자동 적용
+#   2) 실행할 때 직접 지정:  python main.py commit --convention examples/team-convention.yml
+#
+# 기본 컨벤션(Conventional Commits)으로 비교하려면:  --convention default
+
+convention:
+  name: codyssey-team
+  description: "코디세이 미션 리포지토리용 한국어 커밋/PR 규칙"
+
+  commit:
+    # 허용 type (설명은 AI 에게 그대로 전달됨)
+    types:
+      feat: 새로운 기능
+      fix: 버그 수정
+      docs: 문서(README 등) 변경
+      style: 동작 변화 없는 스타일/포맷 수정
+      refactor: 동작 변화 없는 구조 개선
+      test: 테스트 코드
+      chore: 설정, 의존성, 기타
+    scope: required                       # required | optional | none
+    title_format: "{type}({scope}): {subject}"
+    body: true
+    max_bullets: 3
+    subject_recommended: 50               # 권장 길이 (넘으면 경고)
+    subject_max: 72                       # 최대 길이 (넘으면 자동으로 줄임, 72 초과 불가)
+    rules:
+      - "제목은 '~ 추가', '~ 수정', '~ 개선' 처럼 명사형으로 끝낸다."
+      - "scope 는 변경된 미션 단계 또는 폴더 이름을 쓴다. (예: mission1, css, readme)"
+      - "본문 불릿에는 변경된 파일 이름을 반드시 1개 이상 쓴다."
+    examples:
+      - "feat(css): 카드 레이아웃을 grid 로 변경"
+      - "fix(js): 빈 입력값 제출 시 오류 메시지 표시"
+      - "docs(readme): 실행 방법과 스크린샷 추가"
+
+  pr:
+    title_format: "[{type}] {title}"
+    title_max: 80
+    tone: "존댓말(~했습니다)로 간결하게 쓴다. 이모지와 과장 표현은 쓰지 않는다."
+    rules:
+      - "What 섹션에는 파일 이름을 백틱으로 감싸서 쓴다. (예: `index.html`)"
+    extra_sections:
+      - title: Review Point
+        style: bullet
+        guide: "리뷰어가 특히 봐 줬으면 하는 부분 1~2개"
+      - title: Checklist
+        style: checkbox
+        items:                            # 고정 항목 (AI 가 만들지 않음)
+          - "로컬에서 실행해 동작을 확인했습니다"
+          - "불필요한 console.log / print 를 제거했습니다"
+          - "README 에 변경 사항을 반영했습니다"

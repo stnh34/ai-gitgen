@@ -1,0 +1,32 @@
+# ai-gitgen 전체 설정 예시
+# 사용법: 이 파일을 적용할 프로젝트 루트에 ".ai-gitgen.yml" 이름으로 복사하세요.
+#   cp examples/ai-gitgen.example.yml /path/to/your-project/.ai-gitgen.yml
+# 모든 항목은 생략 가능하며, 생략하면 기본값을 사용합니다.
+# CLI 옵션(--model, --temperature ...)이 이 파일보다 우선합니다.
+
+ai:
+  provider: openai          # openai | anthropic | gemini
+  model: gpt-4o-mini        # 생략 시 provider 별 기본 모델
+  temperature: 0.3          # 0 에 가까울수록 일관된 결과
+  max_tokens: 1024          # 응답 최대 토큰 (커밋/PR 초안은 1024 면 충분)
+  timeout: 30               # 응답 대기 시간(초)
+  # base_url: https://api.openai.com/v1   # OpenAI 호환 서버를 쓸 때만
+
+language: ko                # ko | en
+
+safe_mode:
+  enabled: true             # 기본 켜짐. 끄려면 false 또는 --no-safe-mode
+  max_files: 10             # AI 로 보낼 최대 파일 수
+  max_lines: 200            # AI 로 보낼 최대 diff 줄 수
+  hard_max_chars: 60000     # safe-mode 를 꺼도 항상 적용되는 전체 글자 수 상한
+  exclude_files:            # 기본 목록(.env, *.pem, *.key, lock 파일 등)에 추가
+    - "*.sql"
+    - "config/production.*"
+  extra_patterns:           # 추가 마스킹 규칙 (정규표현식)
+    - name: EMPLOYEE_ID
+      regex: 'EMP-\d{6}'
+    - name: INTERNAL_URL
+      regex: 'https://intra\.example\.com\S*'
+  disable_patterns: []      # 끄고 싶은 기본 규칙 이름 (예: [PHONE])
+
+# 컨벤션은 examples/team-convention.yml 참고
