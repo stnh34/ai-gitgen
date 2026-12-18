@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# 가상환경
+.venv/
+venv/
+env/
+
+# 비밀정보 (절대 커밋하지 않기)
+.env
+.env.*
+
+# 생성 결과 임시 파일
+msg.txt
+pr.md
+
+# OS / 에디터
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
